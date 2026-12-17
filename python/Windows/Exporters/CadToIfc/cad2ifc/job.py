@@ -130,7 +130,14 @@ def run(input_path: str, output_dir: str, opts: JobOptions) -> JobResult:
 
 
 def resolve_tops(disc: discover.Discovery, opts: JobOptions, report: dict) -> list[str]:
-    """Top-level files to import: assemblies nobody references, or every file when there are no assemblies."""
+    """Top-level files to import: assemblies nobody references, or every file when there are no assemblies.
+
+    An assembly given as a single file is the only top level; the rest of its folder is only there for references.
+    """
+    if disc.chosen:
+        chosen = next((f.name for f in disc.files if f.name.lower() == disc.chosen.lower()), None)
+        if chosen:
+            return [chosen]
     if not disc.assemblies:
         return [f.name for f in disc.files]
     events.stage("discover", f"Resolving top assembly among {len(disc.assemblies)}", 7)

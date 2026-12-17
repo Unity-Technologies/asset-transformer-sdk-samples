@@ -1,7 +1,8 @@
 """Work out which files in a dropped job are the model, before the SDK is involved.
 
 A job is either a single CAD file or a folder of files that together form one model
-(typically an assembly plus its parts). Creo keeps every save as name.ext.N, so only the
+(typically an assembly plus its parts). A single assembly file is staged with the other files in its
+folder, because its parts are separate files the importer must find next to it. Creo keeps every save as name.ext.N, so only the
 highest N of each name is used, and staged under its clean name so the Creo importer
 resolves children against the same set of files.
 """
@@ -35,6 +36,7 @@ class Discovery:
     files: list[StagedFile] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)   # older Creo versions / non-geometry files
     stage_dir: str | None = None
+    chosen: str | None = None  # clean name of the assembly given as a single file: the only top level
 
     def staged_path(self, f: StagedFile) -> str:
         return os.path.join(self.stage_dir or "", f.name)
@@ -63,6 +65,13 @@ def collect(input_path: str, import_exts: set[str] | None = None) -> Discovery:
         base, _ = split_creo_version(job)
         disc = Discovery(job_name=os.path.splitext(base)[0])
         candidates = [input_path]
+        if os.path.splitext(base)[1].lower() in ASSEMBLY_EXTS:
+            # Bring the parts along: without them the importer falls back to the simplified
+            # display data stored in the assembly, which gives the wrong geometry.
+            disc.chosen = base
+            folder = os.path.dirname(input_path)
+            candidates += [os.path.join(folder, n) for n in sorted(os.listdir(folder))
+                           if n != job and os.path.isfile(os.path.join(folder, n))]
     else:
         disc = Discovery(job_name=os.path.basename(input_path.rstrip("\\/")))
         candidates = []

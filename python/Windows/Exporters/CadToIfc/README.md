@@ -40,7 +40,7 @@ The `--output` folder receives:
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `--input` | | A CAD file, or a folder whose files form one model |
+| `--input` | | A CAD file, or a folder whose files form one model. An assembly file brings the other files in its own folder with it, so its parts are found; pass the folder if the parts are in subfolders |
 | `--output` | | Output folder |
 | `--schema` | `IFC4` | `IFC4` or `IFC4X3` |
 | `--preset` | `medium` | Tessellation quality: `low`, `medium` or `high` |
@@ -119,4 +119,5 @@ Rules in a `--rules` JSON file are tried before the built-in ones. Each rule has
 - **What has been checked**, on the SkidLoader SolidWorks assembly in `shared_models`:
   - `ifcopenshell.validate` finds no schema issues.
   - The IFC's world bounding box matches the SDK's bounding box for the same scene.
+  - [web-ifc](https://github.com/ThatOpen/engine_web-ifc) 0.0.81, a reader that shares no code with IfcOpenShell, opens it as IFC4 and finds the same bounding box (2.063 × 1.906 × 4.637 m) and 333 parts with geometry, from both the folder and the top `.SLDASM` as `--input`. Its triangle count is higher than the report's because it counts every placed copy of a shared mesh, and the report counts each shared mesh once.
   - It has not been checked in a BIM authoring tool. Do that before relying on the output.

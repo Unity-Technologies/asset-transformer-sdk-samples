@@ -19,7 +19,7 @@
 
 ### Added
 - `AGENTS.md` for coding agents, with links to Industry AI Workflows and the upcoming Unity Transform CLI.
-- `Exporters/CadToIfc`: an experimental custom-exporter sample that converts CAD to IFC with IfcOpenShell.
+- `Exporters/CadToIfc`: an experimental custom-exporter sample that converts CAD to IFC with IfcOpenShell. Opens in web-ifc with the same size as the source.
 - `Exporters/CadToDatasmith`: an experimental custom-exporter sample that writes an Unreal Datasmith scene in plain Python. Imports in Unreal Engine 5.8.4.
 - `Exporters/CadToStep`: an experimental custom-exporter sample that writes a faceted STEP file (AP214) in plain Python. Opens in FreeCAD 26.3 (OpenCascade).
 - `Importers/OpenFlightImporter`: an experimental custom-importer sample that reads OpenFlight (`.flt`) files in plain Python and builds the SDK scene through the API.
