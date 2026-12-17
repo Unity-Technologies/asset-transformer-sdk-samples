@@ -4,7 +4,7 @@
 
 This sample converts a CAD model into an Unreal Datasmith scene (`.udatasmith`) that can be opened with Unreal's Datasmith importer.
 
-The SDK has no Datasmith exporter, so the sample writes the format itself in plain Python. It uses no Epic code and no Unreal SDK. It follows Jerome Maurey-Delaunay's Datasmith export work, rebuilt here as a stand-alone sample.
+The SDK has no Datasmith exporter, so the sample writes the format itself in plain Python. It uses no Epic code and no Unreal SDK.
 
 ## Requirements
 
