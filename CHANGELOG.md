@@ -23,6 +23,7 @@
 - `Exporters/CadToDatasmith`: an experimental custom-exporter sample that writes an Unreal Datasmith scene in plain Python. Imports in Unreal Engine 5.8.4.
 - `Exporters/CadToStep`: an experimental custom-exporter sample that writes a faceted STEP file (AP214) in plain Python. Opens in FreeCAD 26.3 (OpenCascade).
 - `Importers/OpenFlightImporter`: an experimental custom-importer sample that reads OpenFlight (`.flt`) files in plain Python and builds the SDK scene through the API.
+- `BillOfMaterials`: writes a multi-level BOM and a flat parts list (CSV and JSON) from the product tree and CAD metadata, with quantities, triangle counts, sizes and materials.
 - `QAReport`: optimises a model and writes a before/after QA report as Markdown, HTML and PDF, with checks, numbers, timings and screenshots.
 - `PipelineAutomation`: runs an SDK script in Unity Pipeline Automation ("Execute custom script"), with a pipeline template, a builder that fills in action IDs, and step-by-step REST instructions.
 - `tools/sdk-watch`: checks new SDK releases against the samples.

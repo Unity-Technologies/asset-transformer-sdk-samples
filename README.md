@@ -126,6 +126,10 @@ The SDK imports most CAD, mesh and point-cloud formats. For a format it can't re
 
 * **[OpenFlight importer](python/Windows/Importers/OpenFlightImporter/README.md)**: OpenFlight (`.flt`) simulation databases to glTF, USD, FBX or any other format the SDK exports, parsed in plain Python. Covers the node tree, triangle meshes with normals and UVs, materials and SGI textures, LOD and switch selection, DOF frames, units and up axis, and metadata.
 
+### Bill of materials
+
+**[Bill of materials](python/Windows/BillOfMaterials/README.md)** reads a CAD assembly's product tree and metadata and writes a multi-level BOM and a flat parts list as CSV (and JSON): part numbers, quantities, triangle counts, sizes, materials and CAD properties. It finds the part-number metadata itself and groups identical components, so the Skid Loader's 32 lug nuts are one row.
+
 ### QA report
 
 **[QA report](python/Windows/QAReport/README.md)** optimises a model and writes a before/after report as Markdown, a self-contained HTML file and, optionally, a PDF: triangle, vertex, part and material counts, size, step timings, pass/fail checks and before/after screenshots. It exits with code 1 when a check fails, so it can gate a pipeline.
