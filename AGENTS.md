@@ -7,6 +7,7 @@
   - `FolderWatcher/` -> polls `_input/`, runs the base pipeline per file, writes to `_output/`, optionally publishes to Asset Manager. Settings in `config.json`.
   - `ParallelProcessing/` -> PySide6 UI that starts one `pixyz_process.py` subprocess per file (one licence seat each).
   - `Exporters/` -> custom exporters for formats the SDK doesn't write. Each one reads the SDK scene and writes the format with a third-party library (`CadToIfc/` uses IfcOpenShell, `CadToDatasmith/` and `CadToStep/` write the format in plain Python). They are experimental learning samples, not supported exporters, and have their own `requirements.txt`. A part's world matrix is `scene.getGlobalMatrix(occurrence)` times `scene.getPartsTransforms([part])[0]`, because the part transform can carry the CAD unit scale.
+  - `Importers/` -> custom importers for formats the SDK can't read. `OpenFlightImporter/` parses `.flt` in plain Python and builds the scene with `scene.createOccurrence`, `polygonal.createMeshFromDefinition`, `scene.createPartsFromMeshes`, PBR materials and `scene.addMetadataBlock`. Experimental learning sample, with its own `requirements.txt`. Check `io.getImportFormats()` before writing an importer: the SDK may already read the format.
   - `shared/shared_utils/` -> `env.py` (env vars + optional `.env`), `pixyz_utils/` (SDK init and licence, stats, screenshots, hierarchy JSON, math helpers), `unity_cloud_utils/` (service-account init, Asset Manager upload).
   - `shared/shared_models/SkidLoaderSolidworks/` -> the sample CAD assembly, stored in Git LFS.
 - `tools/sdk-watch/` -> checks new `pxz` releases against these samples (static API diff, plus an optional licensed smoke test). See its README.
@@ -22,7 +23,7 @@
 - The scene is integer handles. Occurrence functions take lists: `algo.tessellate([root], maxSag, -1, -1)`, not `algo.tessellate(root, ...)`.
 - `io.importScene(path)` returns the root occurrence. `io.exportScene(path, root)` picks the format from the extension.
 - Scale tolerances to the model (`prepareModel` uses the AABB diagonal / 1000, capped at 0.1). CAD units are millimetres.
-- Formats the SDK can export: `io.getExportFormats()`. In 2026.6 there is no IFC, STEP or Datasmith exporter, so those need a custom exporter (see `Exporters/`).
+- Formats the SDK can export: `io.getExportFormats()`. In 2026.6 there is no IFC, STEP or Datasmith exporter, so those need a custom exporter (see `Exporters/`). There is no OpenFlight import, so that needs a custom importer (see `Importers/`).
 - Use the current API names from the stubs in the installed `pxz` package (`site-packages/pxz/*.pyi`) or the [Python API docs](https://docs.unity.com/en-us/asset-transformer-sdk/2026.6/api/python/pxz_functions). Don't rely on memory of older Pixyz versions: signatures change between releases.
 
 ## Secrets and Data

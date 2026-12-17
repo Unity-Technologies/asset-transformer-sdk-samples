@@ -119,6 +119,12 @@ The SDK exports glTF/GLB, FBX, USD, JT, OBJ, STL, 3D PDF, PRC, 3DXML, DAE, VRML 
 * **[CAD to Datasmith](python/Windows/Exporters/CadToDatasmith/README.md)**: CAD assemblies to an Unreal Datasmith scene, written in plain Python with no Epic code. Shows how to read triangle data, world matrices, materials and metadata from the SDK scene. Not yet import-tested in Unreal.
 * **[CAD to faceted STEP](python/Windows/Exporters/CadToStep/README.md)**: CAD assemblies to a faceted STEP file (AP214), written in plain Python. Shows how to read each part's triangles and world placement, and how to turn closed triangle meshes into solids.
 
+### Custom importers
+
+The SDK imports most CAD, mesh and point-cloud formats. For a format it can't read, parse the file yourself and build the SDK scene through the API: occurrences, meshes from a `MeshDefinition`, materials and metadata. Then optimise and export it like any other model. The sample in `Importers/` shows how. It is an **experimental learning sample, not a supported importer**.
+
+* **[OpenFlight importer](python/Windows/Importers/OpenFlightImporter/README.md)**: OpenFlight (`.flt`) simulation databases to glTF, USD, FBX or any other format the SDK exports, parsed in plain Python. Covers the node tree, triangle meshes with normals and UVs, materials and SGI textures, LOD and switch selection, DOF frames, units and up axis, and metadata.
+
 ### Pixyz Scheduler
 > [!WARNING]
 > This sample *may* use several licences at the same time, as it starts SDK processes in parallel.
