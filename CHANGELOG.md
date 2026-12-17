@@ -14,6 +14,7 @@
 - Folder Watcher `"optimization": "False"` was treated as true. `config.json` now uses JSON booleans (the old strings still work).
 - The SDK is initialised once per process instead of once per file in Folder Watcher.
 - C# samples: occurrence lists were created empty (`new OccurrenceList(root)` makes a list of that size), so stats, screenshots and optimisation ran on nothing. The vector cross product returned a wrong z component.
+- Folder Watcher (Python): each file's export included every file processed before it. The scene is now cleared after each file, also when the conversion fails.
 - C# Folder Watcher: files were processed before they finished copying, only files matching the output extensions were picked up, the config path assumed a fixed working directory, and each file's export included every file processed before it.
 
 ### Added

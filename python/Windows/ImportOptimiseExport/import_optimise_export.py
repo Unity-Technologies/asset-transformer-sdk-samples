@@ -45,18 +45,22 @@ def convertFile(inputFile, outputFolder, extensions, optimization, publish_to_as
 
     # Imports the input_files
     root = importModel(inputFile)
+    try:
+        # Tesselate the model based on its size
+        prepareModel(root)
 
-    # Tesselate the model based on its size
-    prepareModel(root)
+        if optimization:  # Comment or delete the lines not necessary to your workflow, adjust parameters' values if necessary
+            optimiseModel(root, fileName)
 
-    if optimization:  # Comment or delete the lines not necessary to your workflow, adjust parameters' values if necessary
-        optimiseModel(root, fileName)
+        # Export files
+        for extension in extensions:
+            print(f"Exporting {extension}...")
+            io.exportScene(outputFolder + '/' + fileName + extension)
+            modelFiles.append(outputFolder + '/' + fileName + extension)
+    finally:
+        # Remove this model from the scene, otherwise the next file's export would include it
+        scene.deleteOccurrences([root])
 
-    # Export files
-    for extension in extensions:
-        print(f"Exporting {extension}...")
-        io.exportScene(outputFolder + '/' + fileName + extension)
-        modelFiles.append(outputFolder + '/' + fileName + extension)
     if publish_to_assetmanager:
         from shared.shared_utils.unity_cloud_utils import unitycloud_utils as unitycloud_utils
         unitycloud_utils.CreateAndPublishFilesToAsset(fileName, modelFiles,
