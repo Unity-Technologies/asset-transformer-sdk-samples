@@ -1,16 +1,9 @@
-﻿using System;
-using static System.Formats.Asn1.AsnWriter;
-using System.Xml.Linq;
-using System.Xml;
+using System;
 
 namespace PiXYZDemo
 {
-    using Newtonsoft.Json;
-    using System.Drawing;
-    using UnityEngine.Pixyz.API;
     using UnityEngine.Pixyz.Geom;
     using UnityEngine.Pixyz.Scene;
-    using UnityEngine.Pixyz.View;
 
 
     public static class MathUtils
@@ -46,7 +39,7 @@ namespace PiXYZDemo
             {
                 x = pt1.y * pt2.z - pt1.z * pt2.y,
                 y = pt1.z * pt2.x - pt1.x * pt2.z,
-                z = pt1.z * pt2.z - pt1.z * pt2.z
+                z = pt1.x * pt2.y - pt1.y * pt2.x
             };
         }
 

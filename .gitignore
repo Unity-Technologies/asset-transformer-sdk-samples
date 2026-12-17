@@ -22,6 +22,8 @@ venv/
 # Sample output
 **/_output/*
 !**/_output/.gitkeep
+**/_input/*
+!**/_input/.gitkeep
 *.log
 
 # C# / Visual Studio

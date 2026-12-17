@@ -1,4 +1,4 @@
-﻿namespace PiXYZDemo
+namespace PiXYZDemo
 {
     using Newtonsoft.Json;
     using UnityEngine.Pixyz.API;
@@ -24,17 +24,17 @@
             PixyzInit.api.Core.ConfigureInterfaceLogger(false, false, false);
 
             double t = DateTime.Now.TimeOfDay.TotalSeconds;
-            var occurrences = new OccurrenceList((int)root);
+            var occurrences = new OccurrenceList(new uint[] { root });
 
             int n_triangles = (int)PixyzInit.api.Scene.GetPolygonCount(occurrences, true, false, false);
             int n_vertices = (int)PixyzInit.api.Scene.GetVertexCount(occurrences, false, false, false);
-            int n_parts = PixyzInit.api.Scene.GetPartOccurrences((uint)root).length;
+            int n_parts = PixyzInit.api.Scene.GetPartOccurrences(root).length;
             PixyzInit.api.Core.ConfigureInterfaceLogger(true, true, true);
 
             return (t, n_triangles, n_vertices, n_parts);
         }
 
-        public static void SaveScreenshot(int occurrence, string path, Orientation orientation = Orientation.FRONT,
+        public static void SaveScreenshot(uint occurrence, string path, Orientation orientation = Orientation.FRONT,
                                    CameraType type = CameraType.Perspective, int resolution = 1024,
                                    int fov = 60, bool showEdges = false, bool showLines = false)
         {
@@ -51,7 +51,7 @@
                 _ => new Point3 { x = 0, y = 0, z = 0 }
             };
 
-            var occurrences = new OccurrenceList(occurrence);
+            var occurrences = new OccurrenceList(new uint[] { occurrence });
 
             var viewer = PixyzInit.api.View.CreateViewer(resolution, resolution);
             var gpuScene = PixyzInit.api.View.CreateGPUScene(occurrences, showEdges);

@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <Compile Include="..\..\shared\shared_utils\MathUtils.cs" Link="MathUtils.cs" />
+    <Compile Include="..\..\shared\shared_utils\Env.cs" Link="Env.cs" />
     <Compile Include="..\..\shared\shared_utils\PixyzInit.cs" Link="PixyzInit.cs" />
     <Compile Include="..\..\shared\shared_utils\PixyzUtils.cs" Link="PixyzUtils.cs" />
   </ItemGroup>
@@ -16,7 +17,7 @@
   <ItemGroup>
     <RuntimeHostConfigurationOption Include="System.Runtime.Loader.UseRidGraph" Value="true" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="PiXYZCSharpAPI" Version="2024.3.0.8-win64" />
+    <PackageReference Include="PiXYZCSharpAPI" Version="2026.6.0.0-win64" />
   </ItemGroup>
   
 </Project>

@@ -10,13 +10,14 @@
   - `Importers/` -> custom importers for formats the SDK can't read. `OpenFlightImporter/` parses `.flt` in plain Python and builds the scene with `scene.createOccurrence`, `polygonal.createMeshFromDefinition`, `scene.createPartsFromMeshes`, PBR materials and `scene.addMetadataBlock`. Experimental learning sample, with its own `requirements.txt`. Check `io.getImportFormats()` before writing an importer: the SDK may already read the format.
   - `shared/shared_utils/` -> `env.py` (env vars + optional `.env`), `pixyz_utils/` (SDK init and licence, stats, screenshots, hierarchy JSON, math helpers), `unity_cloud_utils/` (service-account init, Asset Manager upload).
   - `shared/shared_models/SkidLoaderSolidworks/` -> the sample CAD assembly, stored in Git LFS.
+- `csharp/Windows/` -> C# versions of ImportOptimiseExport and FolderWatcher (net8.0, `PiXYZCSharpAPI` from Unity's Pixyz NuGet feed, set in `csharp/NuGet.config`). Shared code is in `csharp/Windows/shared/shared_utils/` (`Env.cs` mirrors `env.py`). Build with `dotnet build <project>`. In C#, build an `OccurrenceList` from handles with `new OccurrenceList(new uint[] { root })`: `new OccurrenceList(n)` is an empty list of size n.
 - `tools/sdk-watch/` -> checks new `pxz` releases against these samples (static API diff, plus an optional licensed smoke test). See its README.
 
 ## Running
 - Python 3.12 exactly (the SDK wheels are built for it). `pip install -r python/Windows/requirements.txt`; `pxz` installs from Unity's Pixyz package index listed in that file.
 - Entry scripts add `python/Windows` to `sys.path` themselves, so run them directly: `python python/Windows/ImportOptimiseExport/import_optimise_export.py`.
 - Local execution needs a licence: a node-locked licence, or a floating server from `AT_LICENSE_SERVER_HOST` / `AT_LICENSE_SERVER_PORT` (see `.env.example`). Without one, you can still write and syntax-check scripts, and run them in the cloud through the Pipeline Automation "Execute custom script" action.
-- Check an edit against the SDK without a licence: `python tools/sdk-watch/sdk_watch.py --repo . --no-install` (needs a `pxz` venv, see the tool README). It flags calls to functions that don't exist, too many positional arguments and unknown keywords.
+- Check an edit against the SDK without a licence: `python tools/sdk-watch/sdk_watch.py --repo . --no-install` (needs a `pxz` venv, see the tool README). It flags calls to functions that don't exist, too many positional arguments and unknown keywords. It does not check the C# samples: after bumping `PiXYZCSharpAPI`, run `dotnet build` on both projects.
 
 ## SDK Conventions
 - Initialise once per process: `pixyz_init.initPixyz()` (guarded) -> `pxz.initialize()` -> licence -> `needToken` for each token. Release with `pxz.release()` in long-lived tools.

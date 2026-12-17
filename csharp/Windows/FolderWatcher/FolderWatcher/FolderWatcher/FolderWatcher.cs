@@ -1,95 +1,117 @@
-﻿
-using Newtonsoft.Json;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography;
+﻿using Newtonsoft.Json.Linq;
 
 namespace PiXYZDemo
 {
+    // Watches an input folder and converts each file dropped in it with the Import Optimise Export pipeline.
+    // Settings are in config.json; its folders are relative to the config file.
+    //
+    // Usage: FolderWatcher [config.json]
     class FolderWatcher
     {
-        private static void WatchFolder (string configFile)
-        {
-            var (inputFolder, outputFolder, extensions, optimization, publishToAssetmanager, orgid, projid, collectionPath, tags) = ReadConfig(configFile);
+        record Config(string InputFolder, string OutputFolder, List<string> Extensions, bool Optimization);
 
-            using (FileSystemWatcher watcher = new FileSystemWatcher())
+        private static void WatchFolder(Config config)
+        {
+            bool waiting = false;
+
+            // Poll the folder instead of using FileSystemWatcher events: polling also picks up files that
+            // were already there at start-up, and lets us wait until a file has finished copying.
+            while (true)
             {
-                watcher.Path = inputFolder;
-                watcher.Filter = "*.*";
-                watcher.NotifyFilter = NotifyFilters.FileName | NotifyFilters.LastWrite;
+                var inputFile = Directory.GetFiles(config.InputFolder)
+                    .Where(f => !string.IsNullOrEmpty(Path.GetExtension(f)) && Path.GetExtension(f).ToLowerInvariant() != ".xml")
+                    .OrderBy(f => f)
+                    .FirstOrDefault();
 
-                watcher.Created += (sender, e) => OnChanged(e.FullPath, inputFolder, outputFolder, extensions, optimization, publishToAssetmanager, orgid, projid, collectionPath, tags);
+                if (inputFile == null)
+                {
+                    if (!waiting)
+                    {
+                        Console.WriteLine("\nWaiting for files to process...\n");
+                        waiting = true;
+                    }
+                    Thread.Sleep(1000);
+                    continue;
+                }
+                if (!IsCopyFinished(inputFile))
+                {
+                    Thread.Sleep(1000);
+                    continue;
+                }
+                waiting = false;
 
-                watcher.EnableRaisingEvents = true;
-
-                Console.WriteLine("\nWaiting for files to process...\n");
-                Console.ReadLine(); // Keep the application running
+                Console.WriteLine($"Processing file: {inputFile}");
+                try
+                {
+                    ExecutePixyzSDK(inputFile, config);
+                    File.Delete(inputFile);  // remove when finished
+                }
+                catch (Exception e)
+                {
+                    // Keep the input file, but move it out of the way so the watcher doesn't retry it forever
+                    Console.WriteLine($"Failed to convert {inputFile}: {e.Message}");
+                    var failedFolder = Path.Combine(config.OutputFolder, "failed");
+                    Directory.CreateDirectory(failedFolder);
+                    File.Move(inputFile, Path.Combine(failedFolder, Path.GetFileName(inputFile)), true);
+                }
             }
-
         }
 
-        private static void OnChanged(string filePath, string inputFolder, string outputFolder, string[] extensions, bool optimization, string publishToAssetmanager, string orgid, string projid, string collectionPath, string[] tags)
+        private static Config ReadConfig(string configFile)
         {
-            string fileExtension = GetFileExtension(filePath);
+            var inputs = JObject.Parse(File.ReadAllText(configFile));
+            var configFolder = Path.GetDirectoryName(Path.GetFullPath(configFile))!;
 
-            if (extensions.Contains(fileExtension))
+            var config = new Config(
+                Path.GetFullPath(Path.Combine(configFolder, (string)inputs["input_folder"]!)),
+                Path.GetFullPath(Path.Combine(configFolder, (string)inputs["output_folder"]!)),
+                inputs["extensions"]!.Select(x => (string)x!).ToList(),
+                AsBool(inputs["optimization"]));
+
+            Directory.CreateDirectory(config.InputFolder);
+            Directory.CreateDirectory(config.OutputFolder);
+
+            Console.WriteLine($"\nInput folder: {config.InputFolder}");
+            Console.WriteLine($"Output folder: {config.OutputFolder}");
+            Console.WriteLine($"Output formats: {string.Join(" ", config.Extensions)}");
+            Console.WriteLine($"Optimization: {config.Optimization}");
+            return config;
+        }
+
+        // Accept JSON booleans and the older "True"/"False" strings
+        private static bool AsBool(JToken? value)
+        {
+            if (value == null) return false;
+            if (value.Type == JTokenType.Boolean) return (bool)value;
+            return new[] { "true", "1", "yes" }.Contains(value.ToString().Trim().ToLowerInvariant());
+        }
+
+        // A file that is still being copied can't be opened for writing
+        private static bool IsCopyFinished(string file)
+        {
+            try
             {
-                Console.WriteLine($"Processing file: {filePath}");
-
-                // Add your processing logic here
-                ExecutePixyzSDK(filePath, outputFolder, extensions, optimization, publishToAssetmanager, orgid, projid, collectionPath, tags);
-
-                // Remove the file after processing if needed:
-                File.Delete(filePath);
-                Console.WriteLine($"File deleted: {filePath}");
+                using var stream = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.Read);
+                return true;
+            }
+            catch (IOException)
+            {
+                return false;
             }
         }
 
-        private static (string, string, string[], bool, string, string, string, string, string[]) ReadConfig(string configFile)
-        {
-            var configContent = File.ReadAllText("../../../"+configFile);
-            dynamic inputs = JsonConvert.DeserializeObject(configContent);
-
-            string inputFolder = Path.GetFullPath((string)inputs.input_folder);
-            string outputFolder = Path.GetFullPath((string)inputs.output_folder);
-            string[] extensions = ((IEnumerable<object>)inputs.extensions).Select(x => x.ToString()).ToArray();
-            bool optimization = (bool)inputs.optimization;
-            string publishToAssetmanager = (string)inputs.publish_to_assetmanager;
-            string orgid = (string)inputs.orgid;
-            string projid = (string)inputs.projid;
-            string collectionPath = (string)inputs.collectionpath;
-            string[] tags = inputs.tags.ToObject<string[]>();
-
-            Console.WriteLine("\n");
-            Console.WriteLine($"Input folder: {inputFolder}\n");
-            Console.WriteLine($"Output folder: {outputFolder}\n");
-            Console.WriteLine($"Extensions: {string.Join(" ", extensions)}\n");
-            Console.WriteLine($"Publish to Asset Manager: {publishToAssetmanager}\n");
-            Console.WriteLine($"Organisation ID: {orgid}\n");
-            Console.WriteLine($"Project ID: {projid}\n");
-            Console.WriteLine($"Collection Path: {collectionPath}\n");
-            Console.WriteLine($"Asset Tags:  {string.Join(" ", tags)}\n");
-
-            return (inputFolder, outputFolder, extensions, optimization, publishToAssetmanager, orgid, projid, collectionPath, tags);
-        }
-
-        private static void ExecutePixyzSDK(string inputFile, string outputFolder, string[] extensions, bool optimization, string publishToAssetmanager, string orgid, string projid, string collectionPath, string[] tags)
+        private static void ExecutePixyzSDK(string inputFile, Config config)
         {
             PixyzInit.GetPixyzLicense();
 
             if (PixyzInit.api.Core.CheckLicense())
             {
-                ImportOptimiseExport.ConvertFile(inputFile, outputFolder, extensions.ToList(), optimization, orgid, projid, collectionPath, tags.ToList());
+                ImportOptimiseExport.ConvertFile(inputFile, config.OutputFolder, config.Extensions, config.Optimization);
             }
             else
             {
-                Console.WriteLine("No License Available");
+                throw new InvalidOperationException("No License Available");
             }
-            
-        }
-
-        private static string GetFileExtension(string file)
-        {
-            return Path.GetExtension(file);
         }
 
         static void PrintLogo()
@@ -113,11 +135,22 @@ namespace PiXYZDemo
             Console.WriteLine("   ############          #############  ");
             Console.WriteLine("     #######                %######     ");
         }
+
         static void Main(string[] args)
         {
-            PixyzInit.InitPixyz();
+            var configFile = args.Length > 0
+                ? args[0]
+                : Path.Combine(Path.GetDirectoryName(ImportOptimiseExport.FindUp("FolderWatcher.csproj")) ?? Directory.GetCurrentDirectory(), "config.json");
+            if (!File.Exists(configFile))
+            {
+                Console.WriteLine($"Config file not found: {configFile}");
+                return;
+            }
+
             PrintLogo();
-            WatchFolder("config.json");
+            var config = ReadConfig(configFile);
+            PixyzInit.InitPixyz();
+            WatchFolder(config);
         }
     }
 }

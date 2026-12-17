@@ -6,6 +6,7 @@ Samples to help you get started with the **Unity Asset Transformer SDK** (former
 - **[Folder Watcher](#folder-watcher)**
 - **[Parallel Processing](#parallel-processing)**
 - **[Pixyz Scheduler](#pixyz-scheduler)**
+- **[C# samples](#c-samples)**
 - **[Working with AI agents](#working-with-ai-agents)**
 
 ## Documentation
@@ -136,6 +137,12 @@ Pixyz Scheduler is a distributed task scheduling system for 3D workflows, built 
 * Supports DAG-based processing
 
 [The Pixyz Scheduler repository](https://github.com/Unity-Technologies/pixyz-scheduler)
+
+---
+
+## C# samples
+
+[`csharp/`](csharp/README.md) has C# versions of **Import Optimise Export** and **Folder Watcher**, built on the SDK .NET API (`PiXYZCSharpAPI` 2026.6, .NET 8). They use the same licence settings as the Python samples. See [csharp/README.md](csharp/README.md) to build and run them.
 
 ---
 

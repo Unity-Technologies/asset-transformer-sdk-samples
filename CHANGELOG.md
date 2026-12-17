@@ -13,6 +13,8 @@
 - Folder Watcher no longer uses 100% of a CPU core while waiting for files.
 - Folder Watcher `"optimization": "False"` was treated as true. `config.json` now uses JSON booleans (the old strings still work).
 - The SDK is initialised once per process instead of once per file in Folder Watcher.
+- C# samples: occurrence lists were created empty (`new OccurrenceList(root)` makes a list of that size), so stats, screenshots and optimisation ran on nothing. The vector cross product returned a wrong z component.
+- C# Folder Watcher: files were processed before they finished copying, only files matching the output extensions were picked up, the config path assumed a fixed working directory, and each file's export included every file processed before it.
 
 ### Added
 - `AGENTS.md` for coding agents, with links to Industry AI Workflows and the upcoming Unity Transform CLI.
@@ -21,3 +23,4 @@
 - `Exporters/CadToStep`: an experimental custom-exporter sample that writes a faceted STEP file (AP214) in plain Python.
 - `Importers/OpenFlightImporter`: an experimental custom-importer sample that reads OpenFlight (`.flt`) files in plain Python and builds the SDK scene through the API.
 - `tools/sdk-watch`: checks new SDK releases against the samples.
+- `csharp/`: C# versions of Import Optimise Export and Folder Watcher, updated to `PiXYZCSharpAPI` 2026.6.0.0 and .NET 8. `csharp/NuGet.config` adds the Pixyz NuGet feed, and the licence comes from the same environment variables or `.env` as the Python samples.
