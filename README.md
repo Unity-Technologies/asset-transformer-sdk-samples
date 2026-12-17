@@ -126,6 +126,14 @@ The SDK imports most CAD, mesh and point-cloud formats. For a format it can't re
 
 * **[OpenFlight importer](python/Windows/Importers/OpenFlightImporter/README.md)**: OpenFlight (`.flt`) simulation databases to glTF, USD, FBX or any other format the SDK exports, parsed in plain Python. Covers the node tree, triangle meshes with normals and UVs, materials and SGI textures, LOD and switch selection, DOF frames, units and up axis, and metadata.
 
+### QA report
+
+**[QA report](python/Windows/QAReport/README.md)** optimises a model and writes a before/after report as Markdown, a self-contained HTML file and, optionally, a PDF: triangle, vertex, part and material counts, size, step timings, pass/fail checks and before/after screenshots. It exits with code 1 when a check fails, so it can gate a pipeline.
+
+### Pipeline Automation (UPA) custom script
+
+**[Pipeline Automation](python/Windows/PipelineAutomation/README.md)** shows how to run the SDK in Unity Pipeline Automation with the "Execute custom script" action, step by step by hand: test the script locally, look up the action IDs, build the pipeline JSON, then create, publish and trigger it through the REST API. The pipeline downloads a CAD asset from Asset Manager, optimises it to GLB and publishes the result as a new asset that references the source. If you get stuck, the Industry AI Workflows plugins can write and debug pipelines for you.
+
 ### Pixyz Scheduler
 > [!WARNING]
 > This sample *may* use several licences at the same time, as it starts SDK processes in parallel.

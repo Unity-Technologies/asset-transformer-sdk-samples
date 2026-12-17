@@ -1,6 +1,6 @@
 # CAD to Datasmith (experimental)
 
-> **Experimental learning sample.** This shows how to build a custom exporter on the Asset Transformer SDK: how to read triangle data, world matrices, materials and metadata from the SDK scene. It is not a supported Datasmith exporter, and it has not yet been import-tested in Unreal Engine.
+> **Experimental learning sample.** This shows how to build a custom exporter on the Asset Transformer SDK: how to read triangle data, world matrices, materials and metadata from the SDK scene. It is not a supported Datasmith exporter.
 
 This sample converts a CAD model into an Unreal Datasmith scene (`.udatasmith`) that can be opened with Unreal's Datasmith importer.
 
@@ -94,7 +94,7 @@ Each `.udsmesh` file is a small binary property stream that holds one `FRawMesh`
 
 ## Status and limitations
 
-- **Imported in Unreal Engine 5.8.4.** The SkidLoader output imported without errors: 277 meshes and 536 actors, with materials, and the model assembled, upright and the right size. Before that, these checks were run without Unreal:
+- **Imported in Unreal Engine 5.8.4 and opened in the editor.** The SkidLoader output imported without errors: 277 meshes and 536 actors, with materials, and the model assembled, upright and the right size. Before that, these checks were run without Unreal:
   - A separate reader parses every `.udsmesh` file against the layout, and its sizes add up.
   - All mesh, material and actor references resolve, and actor names are unique.
   - The world bounding box matches the SDK's bounding box for the same scene.
