@@ -10,8 +10,8 @@
         ".obj",
         ".3dxml"
     ],
-    "optimization":  "True",
-    "publish_to_assetmanager": "False",
+    "optimization": true,
+    "publish_to_assetmanager": false,
     "orgid": "ORG_ID",
     "projid": "PROJ_ID",
     "collectionpath": "COLLECTION_PATH",

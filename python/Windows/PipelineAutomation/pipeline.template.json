@@ -1,0 +1,125 @@
+{
+  "name": "AT Samples - Optimise CAD to GLB",
+  "description": "Downloads a CAD asset, tessellates and decimates it with an Asset Transformer custom script, then publishes the result as a new asset that references the source.",
+  "version": "1.0.0",
+  "tags": ["asset-transformer", "sample", "optimise"],
+  "inputParameters": [
+    {
+      "name": "projectId",
+      "displayName": "Project",
+      "type": "String",
+      "description": "The project containing the asset to process.",
+      "required": true,
+      "isList": false,
+      "metadata": { "picker": "assetManagerProjectPicker" }
+    },
+    {
+      "name": "assetId",
+      "displayName": "Asset",
+      "type": "String",
+      "description": "The asset containing the files to process.",
+      "required": true,
+      "isList": false,
+      "metadata": { "picker": "assetManagerAssetPicker", "projectField": "projectId" }
+    },
+    {
+      "name": "assetVersionId",
+      "displayName": "Asset Version",
+      "type": "String",
+      "description": "The asset version containing the files to process.",
+      "required": true,
+      "isList": false,
+      "metadata": { "picker": "assetManagerVersionPicker", "projectField": "projectId", "assetField": "assetId" }
+    },
+    {
+      "name": "quality",
+      "displayName": "Tessellation quality",
+      "type": "String",
+      "description": "low, medium or high. medium is a good start.",
+      "required": true,
+      "isList": false
+    },
+    {
+      "name": "ratio",
+      "displayName": "Triangles to keep",
+      "type": "String",
+      "description": "Share of triangles to keep after decimation, from 0 to 1, for example 0.5. 1 keeps them all.",
+      "required": true,
+      "isList": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-asset",
+      "name": "Get asset",
+      "action": {
+        "actionId": "<GET_ASSET_ACTION_ID>",
+        "inputParameters": {
+          "projectId": "{{inputParameters.projectId}}",
+          "assetId": "{{inputParameters.assetId}}",
+          "assetVersionId": "{{inputParameters.assetVersionId}}",
+          "downloadDirectory": "/workspace/input",
+          "downloadDependencies": true
+        },
+        "configurationId": "<CONFIGURATION_ID>"
+      },
+      "continueOnFail": false,
+      "timeout": 600,
+      "dependencies": []
+    },
+    {
+      "id": "optimise",
+      "name": "Optimise with Asset Transformer",
+      "action": {
+        "actionId": "<EXECUTE_CUSTOM_SCRIPT_ACTION_ID>",
+        "inputParameters": {
+          "script": "<SCRIPT: build_pipeline.py puts upa_optimise.py here>",
+          "parameters": "--quality {{inputParameters.quality}} --ratio {{inputParameters.ratio}}"
+        },
+        "configurationId": "<CONFIGURATION_ID>"
+      },
+      "continueOnFail": false,
+      "timeout": 1800,
+      "dependencies": ["get-asset"]
+    },
+    {
+      "id": "create-target",
+      "name": "Create optimised asset",
+      "action": {
+        "actionId": "<CREATE_ASSET_ACTION_ID>",
+        "inputParameters": {
+          "projectId": "{{inputParameters.projectId}}",
+          "assetName": "Optimised GLB",
+          "assetType": "3D Model",
+          "assetTags": ["optimised", "glb"],
+          "sourceProjectId": "{{inputParameters.projectId}}",
+          "sourceAssetId": "{{inputParameters.assetId}}",
+          "sourceAssetVersionId": "{{inputParameters.assetVersionId}}",
+          "referenceType": "Converted"
+        },
+        "configurationId": "<CONFIGURATION_ID>"
+      },
+      "continueOnFail": false,
+      "timeout": 300,
+      "dependencies": ["optimise"]
+    },
+    {
+      "id": "publish",
+      "name": "Upload optimised GLB",
+      "action": {
+        "actionId": "<ADD_FILE_ACTION_ID>",
+        "inputParameters": {
+          "projectId": "{{inputParameters.projectId}}",
+          "assetId": "{{steps.create-target.outputParameters.assetId}}",
+          "assetVersionId": "{{steps.create-target.outputParameters.assetVersionId}}",
+          "uploadDirectory": "/workspace/output",
+          "freezeAsset": true
+        },
+        "configurationId": "<CONFIGURATION_ID>"
+      },
+      "continueOnFail": false,
+      "timeout": 600,
+      "dependencies": ["create-target"]
+    }
+  ]
+}

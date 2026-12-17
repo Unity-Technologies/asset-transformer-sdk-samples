@@ -1,0 +1,13 @@
+{
+    "input_folder":  "_input/",
+    "output_folder": "_output/",
+    "extensions":
+    [
+        ".pxz",
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".3dxml"
+    ],
+    "optimization": true
+}

@@ -1,4 +1,8 @@
 import os
+import sys
+
+# make the samples root (python/Windows) importable however this script is started
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from shared.shared_utils.pixyz_utils import math_utils as math_utils
 from shared.shared_utils.pixyz_utils import pixyz_init as pixyz_init
 from shared.shared_utils.pixyz_utils import pixyz_utils as pixyz_utils
@@ -41,19 +45,23 @@ def convertFile(inputFile, outputFolder, extensions, optimization, publish_to_as
 
     # Imports the input_files
     root = importModel(inputFile)
+    try:
+        # Tesselate the model based on its size
+        prepareModel(root)
 
-    # Tesselate the model based on its size
-    prepareModel(root)
+        if optimization:  # Comment or delete the lines not necessary to your workflow, adjust parameters' values if necessary
+            optimiseModel(root, fileName)
 
-    if optimization:  # Comment or delete the lines not necessary to your workflow, adjust parameters' values if necessary
-        optimiseModel(root, fileName)
+        # Export files
+        for extension in extensions:
+            print(f"Exporting {extension}...")
+            io.exportScene(outputFolder + '/' + fileName + extension)
+            modelFiles.append(outputFolder + '/' + fileName + extension)
+    finally:
+        # Remove this model from the scene, otherwise the next file's export would include it
+        scene.deleteOccurrences([root])
 
-    # Export files
-    for extension in extensions:
-        print(f"Exporting {extension}...")
-        io.exportScene(outputFolder + '/' + fileName + extension)
-        modelFiles.append(outputFolder + '/' + fileName + extension)
-    if publish_to_assetmanager == "True":
+    if publish_to_assetmanager:
         from shared.shared_utils.unity_cloud_utils import unitycloud_utils as unitycloud_utils
         unitycloud_utils.CreateAndPublishFilesToAsset(fileName, modelFiles,
                                                       orgid, projid,
@@ -90,17 +98,19 @@ def exportModel(filepath, extension, root):
 if __name__ == '__main__':
 
     pixyz_init.initPixyz()
-    model_file_path = "../shared/shared_models/SkidLoaderSolidworks/Skid Loader ASSM 11-4-21.SLDASM"
+    here = os.path.dirname(os.path.abspath(__file__))
+    model_file_path = os.path.join(here, "..", "shared", "shared_models", "SkidLoaderSolidworks",
+                                   "Skid Loader ASSM 11-4-21.SLDASM")
+    output_folder = os.path.join(here, "_output")
+    os.makedirs(output_folder, exist_ok=True)
+    model_name = os.path.splitext(os.path.basename(model_file_path))[0]
 
     if core.checkLicense():
         root = importModel(model_file_path)
-        pixyz_utils.saveScreenshot(root, os.path.join(os.path.dirname(model_file_path), "before.png"),
-                                   Orientation.LEFT)
+        pixyz_utils.saveScreenshot(root, os.path.join(output_folder, "before.png"), Orientation.LEFT)
         prepareModel(root)
-        pixyz_utils.saveScreenshot(root, os.path.join(os.path.dirname(model_file_path), "after.png"),
-                                   Orientation.THREE_FOUR_PERSP)
-        pixyz_utils.extractHierarchyToJson(root, os.path.join(os.path.dirname(model_file_path),
-                                                                f"{os.path.splitext(os.path.basename(model_file_path))[0]}.json"))
-        exportModel(model_file_path, "_new.glb", root)
+        pixyz_utils.saveScreenshot(root, os.path.join(output_folder, "after.png"), Orientation.THREE_FOUR_PERSP)
+        pixyz_utils.extractHierarchyToJson(root, os.path.join(output_folder, f"{model_name}.json"))
+        exportModel(os.path.join(output_folder, model_name), "_new.glb", root)
     else:
         print("No License Available")

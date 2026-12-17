@@ -1,5 +1,10 @@
 import json
 import os
+import sys
+import time
+
+# make the samples root (python/Windows) importable however this script is started
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from ctypes import windll
 
 from ImportOptimiseExport import import_optimise_export as import_optimise_export
@@ -22,8 +27,10 @@ def main(config_file):
                 print('\n')
                 print('Waiting for files to process...\n')
                 waiting = True
+            time.sleep(1)
             continue
         elif not isCopyFinished(input_folder + '/' + input_files[0]):
+            time.sleep(1)
             continue
         else:
             waiting = False
@@ -40,16 +47,14 @@ def readConfig(config_file):
         inputs = json.load(config)
 
     # Get arguments from config json file
-    input_folder = inputs['input_folder']
-    # convert relative path to absolute path (if needed)
-    input_folder = os.path.abspath(input_folder)
-    output_folder = inputs['output_folder']
-    # convert relative path to absolute path
-    output_folder = os.path.abspath(output_folder)
+    # relative folders are resolved from the config file's folder
+    config_dir = os.path.dirname(os.path.abspath(config_file))
+    input_folder = os.path.join(config_dir, inputs['input_folder'])
+    output_folder = os.path.join(config_dir, inputs['output_folder'])
     extensions = inputs['extensions']
-    optimization = inputs['optimization']
+    optimization = asBool(inputs['optimization'])
     # read asset manager cloud inputs
-    publish_to_assetmanager = inputs['publish_to_assetmanager']
+    publish_to_assetmanager = asBool(inputs['publish_to_assetmanager'])
     orgid = inputs['orgid']
     projid = inputs['projid']
     collection_path = inputs['collectionpath']
@@ -66,6 +71,13 @@ def readConfig(config_file):
     print('Asset Tags: %s\n' % tags)
 
     return input_folder, output_folder, extensions, optimization, publish_to_assetmanager, orgid, projid, collection_path, tags
+
+
+def asBool(value):
+    """Accept JSON booleans and the older "True"/"False" strings."""
+    if isinstance(value, str):
+        return value.strip().lower() in ("true", "1", "yes")
+    return bool(value)
 
 
 def isCopyFinished(inputFile):
@@ -93,7 +105,7 @@ def executePixyzSDK(input_file, output_folder, extensions, optimization, publish
     pixyz_init.initPixyz()
     # If you want to publish to Asset Manager make sure to change the config publish_to_assetmanager to True and
     # install the unity cloud SDK. Instructions are in the readme for setting up a service account
-    if publish_to_assetmanager == "True":
+    if publish_to_assetmanager:
         from shared.shared_utils.unity_cloud_utils import unitycloud_init as unitycloud_init
         unitycloud_init.unitycloud_init()
     import_optimise_export.convertFile(input_file, output_folder, extensions, optimization, publish_to_assetmanager,
@@ -122,4 +134,4 @@ def printLogo():
 
 
 if __name__ == "__main__":
-    main("config.json")
+    main(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"))

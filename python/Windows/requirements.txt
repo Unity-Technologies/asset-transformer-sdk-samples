@@ -1,5 +1,7 @@
+# Python 3.12 is required by the Asset Transformer SDK (pxz).
 --extra-index-url https://unity3ddist.jfrog.io/artifactory/api/pypi/pixyz-pypi-prod-local/simple
 --extra-index-url https://unity3ddist.jfrog.io/artifactory/api/pypi/am-pypi-prod-local/simple
-pxz
-pyside6
-unity-cloud==0.10.3
+# Tested version. tools/sdk-watch checks each new SDK release against these samples.
+pxz==2026.6.0.0
+pyside6>=6.7
+unity-cloud==0.10.11

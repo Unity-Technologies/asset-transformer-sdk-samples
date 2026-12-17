@@ -9,3 +9,39 @@
 *.idea
 **/__pycache__/
 LoginDetails.txt
+
+# Secrets and local settings
+.env
+*.env.local
+
+# Python
+.venv/
+venv/
+*.pyc
+
+# Sample output
+**/_output/*
+!**/_output/.gitkeep
+**/_input/*
+!**/_input/.gitkeep
+*.log
+
+# C# / Visual Studio
+.vs/
+*.user
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
