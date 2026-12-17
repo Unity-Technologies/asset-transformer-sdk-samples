@@ -1,4 +1,6 @@
-# CAD to IFC
+# CAD to IFC (experimental)
+
+> **Experimental learning sample.** This shows how to build a custom exporter on the Asset Transformer SDK. It is not a supported IFC exporter: check the output in your own BIM tools before relying on it.
 
 This sample converts a CAD model (a single file, or a folder holding an assembly and its parts) into an IFC file for BIM tools. It works in two steps:
 
@@ -7,7 +9,11 @@ This sample converts a CAD model (a single file, or a folder holding an assembly
 
 The same run can also write any of the SDK's own export formats (GLB, FBX, USD, JT and others).
 
-The SDK has no IFC exporter of its own. This sample shows how to build a custom exporter: walk the SDK scene (tree, meshes, materials and metadata) and write the target format with a third-party library.
+The SDK has no IFC exporter of its own. This sample shows how to build a custom exporter: walk the SDK scene (tree, meshes, materials and metadata) and write the target format with a third-party library. `cad2ifc/sdkload.py` is the part to read for that:
+
+- **Triangle data:** `polygonal.getMeshDefinition` gives vertices, normals, triangles, quads and per-material submeshes.
+- **Placement:** a part's world matrix is `scene.getGlobalMatrix(occurrence)` times `scene.getPartsTransforms([part])[0]`. The part transform can carry the CAD unit scale (inches to millimetres for this SolidWorks model), so leaving it out puts the geometry in the wrong place.
+- **Materials and metadata:** `scene.getOccurrenceActiveMaterial`, `material.getMaterialMainColor` and `scene.getMetadatasDefinitions`.
 
 Contributed by Jack Strongitharm, who ported it from his CAD to BIM conversion tool.
 
@@ -112,7 +118,7 @@ Rules in a `--rules` JSON file are tried before the built-in ones. Each rule has
 
 - **Geometry is tessellated.** The IFC stores meshes, not exact B-rep solids.
 - **Missing components:** a component whose file was not supplied is kept as an element without geometry and reported as a warning.
-- **Checked with:**
-  - `ifcopenshell.validate`: no schema issues on the sample model.
-  - The model used for that check is the SkidLoader SolidWorks assembly shipped in `shared_models`.
-  - Check the output in your target BIM tool before relying on it.
+- **What has been checked**, on the SkidLoader SolidWorks assembly in `shared_models`:
+  - `ifcopenshell.validate` finds no schema issues.
+  - The IFC's world bounding box matches the SDK's bounding box for the same scene.
+  - It has not been checked in a BIM authoring tool. Do that before relying on the output.

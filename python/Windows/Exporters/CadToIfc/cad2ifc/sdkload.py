@@ -217,7 +217,10 @@ class Loader:
             mkey = f"m{mesh_id}_{fallback}"
             self.model.meshes[mkey] = self._mesh(mkey, mesh_id, fallback)
             self._mesh_cache[key] = mkey
-        return Body(mesh=self._mesh_cache[key], world=np.array(scene.getGlobalMatrix(o), dtype=float))
+        # The mesh sits in the part's own frame: world = occurrence matrix x part transform
+        # (the part transform carries the CAD unit scale, for one).
+        world = np.array(scene.getGlobalMatrix(o), dtype=float) @ np.array(scene.getPartsTransforms([part])[0], dtype=float)
+        return Body(mesh=self._mesh_cache[key], world=world)
 
     def _mesh(self, key: str, mesh_id: int, fallback: int) -> Mesh:
         md = polygonal.getMeshDefinition(mesh_id)
