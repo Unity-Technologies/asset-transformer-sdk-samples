@@ -15,8 +15,6 @@ The SDK has no IFC exporter of its own. This sample shows how to build a custom 
 - **Placement:** a part's world matrix is `scene.getGlobalMatrix(occurrence)` times `scene.getPartsTransforms([part])[0]`. The part transform can carry the CAD unit scale (inches to millimetres for this SolidWorks model), so leaving it out puts the geometry in the wrong place.
 - **Materials and metadata:** `scene.getOccurrenceActiveMaterial`, `material.getMaterialMainColor` and `scene.getMetadatasDefinitions`.
 
-Contributed by Jack Strongitharm, who ported it from his CAD to BIM conversion tool.
-
 ## Requirements
 
 - The Python environment set up in the [top-level README](../../../../README.md): Python 3.12 with `pxz`, and a licence server set in `.env`.

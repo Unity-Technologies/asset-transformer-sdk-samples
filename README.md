@@ -115,7 +115,7 @@ Running separate short processes, rather than one long-running process, makes fa
 
 The SDK exports glTF/GLB, FBX, USD, JT, OBJ, STL, 3D PDF, PRC, 3DXML, DAE, VRML and its own `.pxz` format. To get any other format, walk the SDK scene (product tree, meshes, materials and metadata) and write the target format with a third-party library. The samples in `Exporters/` show how to do that. They are **experimental learning samples, not supported exporters**: check their output in the target tool before relying on it.
 
-* **[CAD to IFC](python/Windows/Exporters/CadToIfc/README.md)**: CAD assemblies to IFC4 or IFC4X3 for BIM tools, written with IfcOpenShell. The product tree becomes assemblies, parts are classified (fasteners, brackets, plates, members), meshes are reused through mapped items, and CAD metadata becomes property sets. Contributed by Jack Strongitharm.
+* **[CAD to IFC](python/Windows/Exporters/CadToIfc/README.md)**: CAD assemblies to IFC4 or IFC4X3 for BIM tools, written with IfcOpenShell. The product tree becomes assemblies, parts are classified (fasteners, brackets, plates, members), meshes are reused through mapped items, and CAD metadata becomes property sets.
 * **[CAD to Datasmith](python/Windows/Exporters/CadToDatasmith/README.md)**: CAD assemblies to an Unreal Datasmith scene, written in plain Python with no Epic code. Shows how to read triangle data, world matrices, materials and metadata from the SDK scene. Not yet import-tested in Unreal.
 
 ### Pixyz Scheduler
