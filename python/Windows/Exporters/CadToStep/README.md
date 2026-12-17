@@ -75,7 +75,7 @@ The file has one root assembly with one `PRODUCT` per part, placed at the identi
 What has been checked, on the SkidLoader model:
 
 - **Without `--optimise`:**
-  - 333 parts, 686,288 faces and a 555 MB file.
+  - 333 parts, 686,268 faces and a 555 MB file.
   - 434 bodies became closed solids and 13 open shells.
 - **With `--optimise`:** about 214,000 faces and a 176 MB file. Decimation opens most bodies, so only 24 became solids.
 - **File structure:** a separate reader checked the header and found that every `#` reference points to an entity in the file.
@@ -84,7 +84,13 @@ What has been checked, on the SkidLoader model:
   - It got back the same 308 parts and the same face count.
   - The bounding box matched the source scene's to 0.1 mm.
 
-It has not been opened in another CAD tool yet. Please check the output in the tool you plan to use.
+- **Another CAD tool:** FreeCAD 26.3, whose STEP reader is OpenCascade, opened the file without `--optimise`.
+  - It read the 434 solids and 686,268 faces, with the same bounding box.
+  - Every solid has a closed shell and a positive volume.
+  - It flags 10 solids as invalid: "Self-intersecting wire" and "Unorientable shape". The cause is zero-area sliver triangles, whose three corners lie on one line (see Limitations). FreeCAD's shape repair (`Shape.fix`) makes all 10 valid.
+  - Loading the 555 MB file took about 10 minutes.
+
+Please also check the output in the tool you plan to use.
 
 Limitations:
 
@@ -93,3 +99,4 @@ Limitations:
 - **Flat product tree.** Every part sits directly under the root assembly, and parts used more than once are written once per occurrence.
 - **Open bodies.** Sheet bodies, and any body that did not tessellate watertight, are written as open shells, not solids.
 - **Slow for large models.** The topology steps are plain Python.
+- **Sliver triangles are kept.** A zero-area triangle stays in the shell, because removing it would leave a hole and turn the solid into an open shell. Strict checkers such as OpenCascade's report these solids as invalid, and their own repair fixes them. Removing slivers properly means collapsing the short edge and joining the neighbouring triangles, which this sample does not do.
