@@ -94,11 +94,12 @@ Each `.udsmesh` file is a small binary property stream that holds one `FRawMesh`
 
 ## Status and limitations
 
-- **Not yet imported in Unreal.** What has been checked so far, on the SkidLoader model:
+- **Imported in Unreal Engine 5.8.4.** The SkidLoader output imported without errors: 277 meshes and 536 actors, with materials, and the model assembled, upright and the right size. Before that, these checks were run without Unreal:
   - A separate reader parses every `.udsmesh` file against the layout, and its sizes add up.
   - All mesh, material and actor references resolve, and actor names are unique.
   - The world bounding box matches the SDK's bounding box for the same scene.
   - A rendering of the triangles placed by the actor transforms shows the assembled model.
+- **Version warning is expected.** The file declares the Datasmith 4.24 schema (`SDK_VERSION` in `datasmith_writer.py`), the oldest one that has every element this sample writes, so that older Unreal versions can read it too. Newer Unreal versions warn about the old version and then import it normally.
 - **No textures.** Materials carry constant colours only.
 - **Metadata** is written as `MetaData` elements. Whether Unreal shows it on the actors still needs to be checked.
 - **Lightmap UVs** are left for Unreal to generate.
@@ -106,7 +107,7 @@ Each `.udsmesh` file is a small binary property stream that holds one `FRawMesh`
 
 ### Checking it in Unreal
 
-Use this to test the output, and report what you find.
+Use this to test your own output, and report what you find. The SkidLoader result above has not yet been checked for metadata on the actors.
 
 1. Enable the **Datasmith Importer** plugin. It ships with Unreal Engine.
 2. Choose **Import Datasmith** and pick the `.udatasmith` file.
