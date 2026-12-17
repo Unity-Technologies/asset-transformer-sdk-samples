@@ -120,4 +120,5 @@ Rules in a `--rules` JSON file are tried before the built-in ones. Each rule has
   - `ifcopenshell.validate` finds no schema issues.
   - The IFC's world bounding box matches the SDK's bounding box for the same scene.
   - [web-ifc](https://github.com/ThatOpen/engine_web-ifc) 0.0.81, a reader that shares no code with IfcOpenShell, opens it as IFC4 and finds the same bounding box (2.063 × 1.906 × 4.637 m) and 333 parts with geometry, from both the folder and the top `.SLDASM` as `--input`. Its triangle count is higher than the report's because it counts every placed copy of a shared mesh, and the report counts each shared mesh once.
+  - Importing the IFC back into the Asset Transformer SDK 2026.6 gives the same bounding box, all 339 parts and the same triangle count as web-ifc (903,649).
   - It has not been checked in a BIM authoring tool. Do that before relying on the output.
