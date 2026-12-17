@@ -18,4 +18,5 @@
 - `AGENTS.md` for coding agents, with links to Industry AI Workflows and the upcoming Unity Transform CLI.
 - `Exporters/CadToIfc`: an experimental custom-exporter sample that converts CAD to IFC with IfcOpenShell.
 - `Exporters/CadToDatasmith`: an experimental custom-exporter sample that writes an Unreal Datasmith scene in plain Python. Not yet import-tested in Unreal.
+- `Exporters/CadToStep`: an experimental custom-exporter sample that writes a faceted STEP file (AP214) in plain Python.
 - `tools/sdk-watch`: checks new SDK releases against the samples.

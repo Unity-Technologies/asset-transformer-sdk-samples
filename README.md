@@ -117,6 +117,7 @@ The SDK exports glTF/GLB, FBX, USD, JT, OBJ, STL, 3D PDF, PRC, 3DXML, DAE, VRML 
 
 * **[CAD to IFC](python/Windows/Exporters/CadToIfc/README.md)**: CAD assemblies to IFC4 or IFC4X3 for BIM tools, written with IfcOpenShell. The product tree becomes assemblies, parts are classified (fasteners, brackets, plates, members), meshes are reused through mapped items, and CAD metadata becomes property sets.
 * **[CAD to Datasmith](python/Windows/Exporters/CadToDatasmith/README.md)**: CAD assemblies to an Unreal Datasmith scene, written in plain Python with no Epic code. Shows how to read triangle data, world matrices, materials and metadata from the SDK scene. Not yet import-tested in Unreal.
+* **[CAD to faceted STEP](python/Windows/Exporters/CadToStep/README.md)**: CAD assemblies to a faceted STEP file (AP214), written in plain Python. Shows how to read each part's triangles and world placement, and how to turn closed triangle meshes into solids.
 
 ### Pixyz Scheduler
 > [!WARNING]
