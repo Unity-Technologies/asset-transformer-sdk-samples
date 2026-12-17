@@ -3,9 +3,9 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   annotations:
-    github.com/project-slug: Unity-Technologies/pixyz-sdk-samples
-  name: pixyz-sdk-samples
-  description: "This repository contains samples for the pixyz SDK "
+    github.com/project-slug: Unity-Technologies/asset-transformer-sdk-samples
+  name: asset-transformer-sdk-samples
+  description: "Samples for the Unity Asset Transformer SDK (formerly Pixyz SDK)"
   labels:
     costcenter: "2105"
   tags:

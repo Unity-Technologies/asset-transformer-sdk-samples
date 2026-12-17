@@ -1,3 +1,4 @@
+import os
 import sys
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QScrollArea, QFrame, QSizePolicy, QFileDialog)
 from PySide6.QtCore import QProcess, Qt
@@ -97,7 +98,7 @@ class MainWindow(QMainWindow):
 
     def start_process(self, filename):
         command = python_executable_path
-        args = ["pixyz_process.py", filename]
+        args = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "pixyz_process.py"), filename]
         description = f"Running pixyz Process for {filename}"
         widget = ProcessWidget(command, args, description, self.updateProcessCounter)
         self.scrollLayout.insertWidget(self.scrollLayout.count() - 1, widget)

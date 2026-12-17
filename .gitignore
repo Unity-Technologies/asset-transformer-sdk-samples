@@ -9,3 +9,17 @@
 *.idea
 **/__pycache__/
 LoginDetails.txt
+
+# Secrets and local settings
+.env
+*.env.local
+
+# Python
+.venv/
+venv/
+*.pyc
+
+# Sample output
+**/_output/*
+!**/_output/.gitkeep
+*.log

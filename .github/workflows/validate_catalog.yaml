@@ -1,4 +1,4 @@
-#Validation script for pixyz-sdk-samples
+#Validation script for asset-transformer-sdk-samples
 #This is used to validate your catalog-info.yaml 
 
 name: Validate Catalog-info.yaml

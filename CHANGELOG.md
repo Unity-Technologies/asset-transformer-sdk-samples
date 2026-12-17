@@ -1,0 +1,19 @@
+# Changelog
+
+## Unreleased
+### Changed
+- Renamed to Asset Transformer SDK samples (formerly Pixyz SDK samples). Updated documentation links and the Backstage catalog entry.
+- Tested with Asset Transformer SDK (`pxz`) 2026.6.0.0, Python 3.12 and Unity Cloud SDK 0.10.11. Versions are now pinned in `requirements.txt`.
+- Licence server and Unity Cloud service-account settings now come from environment variables or a `.env` file (see `.env.example`) instead of being edited into the scripts.
+- The licence server type is explicit (`FLEXLM` by default, `AT_LICENSE_SERVER_TYPE=unity` for a Unity licensing server).
+- Sample scripts run from any folder; Folder Watcher resolves its folders relative to `config.json`.
+- Import Optimize Export writes screenshots, hierarchy JSON and the GLB to `ImportOptimiseExport/_output` instead of the shared models folder.
+
+### Fixed
+- Folder Watcher no longer uses 100% of a CPU core while waiting for files.
+- Folder Watcher `"optimization": "False"` was treated as true. `config.json` now uses JSON booleans (the old strings still work).
+- The SDK is initialised once per process instead of once per file in Folder Watcher.
+
+### Added
+- `AGENTS.md` for coding agents, with links to Industry AI Workflows and the upcoming Unity Transform CLI.
+- `tools/sdk-watch`: checks new SDK releases against the samples.
