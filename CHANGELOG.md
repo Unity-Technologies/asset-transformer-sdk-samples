@@ -16,4 +16,5 @@
 
 ### Added
 - `AGENTS.md` for coding agents, with links to Industry AI Workflows and the upcoming Unity Transform CLI.
+- `Exporters/CadToIfc`: a custom exporter that converts CAD to IFC with IfcOpenShell, contributed by Jack Strongitharm.
 - `tools/sdk-watch`: checks new SDK releases against the samples.

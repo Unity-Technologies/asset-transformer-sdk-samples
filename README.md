@@ -111,6 +111,12 @@ Running separate short processes, rather than one long-running process, makes fa
 1. All running and finished processes are listed in the main window.
 1. Anything a process prints to the console is shown in its row.
 
+### Custom exporters
+
+The SDK exports glTF/GLB, FBX, USD, JT, OBJ, STL, 3D PDF, PRC, 3DXML, DAE, VRML and its own `.pxz` format. To get any other format, walk the SDK scene (product tree, meshes, materials and metadata) and write the target format with a third-party library. Samples in `Exporters/`:
+
+* **[CAD to IFC](python/Windows/Exporters/CadToIfc/README.md)**: CAD assemblies to IFC4 or IFC4X3 for BIM tools, written with IfcOpenShell. The product tree becomes assemblies, parts are classified (fasteners, brackets, plates, members), meshes are reused through mapped items, and CAD metadata becomes property sets. Contributed by Jack Strongitharm.
+
 ### Pixyz Scheduler
 > [!WARNING]
 > This sample *may* use several licences at the same time, as it starts SDK processes in parallel.

@@ -1,0 +1,5 @@
+[
+  {"pattern": "\\bHANDRAIL\\b", "ifc": "IfcRailing", "type": "HANDRAIL"},
+  {"pattern": "MOUNTING BRACKET", "ifc": "IfcDiscreteAccessory", "type": "BRACKET"},
+  {"pattern": "\\bGUIDE RAIL\\b", "ifc": "IfcMember", "type": "USERDEFINED", "objectType": "GUIDE RAIL"}
+]
