@@ -1,0 +1,2 @@
+# In addition to ../../requirements.txt (pxz):
+numpy

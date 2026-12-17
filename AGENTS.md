@@ -6,7 +6,7 @@
   - `ImportOptimiseExport/` -> the base pipeline: `importModel` -> `prepareModel` (repair CAD, repair mesh, tessellate) -> optional `optimiseModel` -> `exportModel`. Other samples reuse these functions.
   - `FolderWatcher/` -> polls `_input/`, runs the base pipeline per file, writes to `_output/`, optionally publishes to Asset Manager. Settings in `config.json`.
   - `ParallelProcessing/` -> PySide6 UI that starts one `pixyz_process.py` subprocess per file (one licence seat each).
-  - `Exporters/` -> custom exporters for formats the SDK doesn't write. Each one reads the SDK scene and writes the format with a third-party library (`CadToIfc/` uses IfcOpenShell). These have their own `requirements.txt`.
+  - `Exporters/` -> custom exporters for formats the SDK doesn't write. Each one reads the SDK scene and writes the format with a third-party library (`CadToIfc/` uses IfcOpenShell, `CadToDatasmith/` writes the format in plain Python). They are experimental learning samples, not supported exporters, and have their own `requirements.txt`. A part's world matrix is `scene.getGlobalMatrix(occurrence)` times `scene.getPartsTransforms([part])[0]`, because the part transform can carry the CAD unit scale.
   - `shared/shared_utils/` -> `env.py` (env vars + optional `.env`), `pixyz_utils/` (SDK init and licence, stats, screenshots, hierarchy JSON, math helpers), `unity_cloud_utils/` (service-account init, Asset Manager upload).
   - `shared/shared_models/SkidLoaderSolidworks/` -> the sample CAD assembly, stored in Git LFS.
 - `tools/sdk-watch/` -> checks new `pxz` releases against these samples (static API diff, plus an optional licensed smoke test). See its README.
